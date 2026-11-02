@@ -1,0 +1,58 @@
+/* 1. Importaciones (Obligatoriamente al inicio) */
+@import "tailwindcss";
+@import "./styles/themes/default-dark.css";
+@import "./styles/themes/default-light.css";
+@import "./styles/themes/tangarine-light.css";
+/* Aquí agregarías luego: @import "./styles/themes/halloween-dark.css"; etc. */
+@plugin "@tailwindcss/typography";
+
+/* 2. Geometría Mobile-First (Tipografía fluida) */
+:root {
+  --mineral-size-h1: 2rem;
+  --mineral-size-h2: 1.5rem;
+  --mineral-size-h3: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mineral-size-h1: 2.5rem;
+    --mineral-size-h2: 1.875rem;
+    --mineral-size-h3: 1.5rem;
+  }
+}
+
+@theme {
+  --color-m-bg: var(--mineral-bg-base);
+  --color-m-panel: var(--mineral-bg-panel);
+  --color-m-main: var(--mineral-text-main);
+  --color-m-sub: var(--mineral-text-sub);
+  --color-m-accent: var(--mineral-color-accent);
+  --color-m-accent-hover: var(--mineral-color-accent-hover);
+  --color-m-warm: var(--mineral-color-warm);
+  --color-m-border: var(--mineral-color-border);
+
+  /* NUEVO: Colores Invertidos (Cruza el fondo con el texto) */
+  --color-m-inverted-bg: var(--mineral-text-main);
+  --color-m-inverted-text: var(--mineral-bg-base);
+
+  --text-h1: var(--mineral-size-h1);
+  --text-h2: var(--mineral-size-h2);
+  --text-h3: var(--mineral-size-h3);
+
+  --background-image-m-gradient-base: var(--mineral-gradient-base);
+  --background-image-m-gradient-accent: var(--mineral-gradient-accent);
+}
+
+/* 4. Aplicación Global */
+body {
+  background-color: var(--mineral-bg-base);
+  color: var(--mineral-text-main);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+::selection {
+  background-color: var(--mineral-selection-bg);
+  color: var(--mineral-selection-text);
+}

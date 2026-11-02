@@ -1,0 +1,46 @@
+[data-theme="default-light"] {
+  /* LOS MISMOS 6 COLORES EXACTOS */
+  --raw-c1: #5c1b39;
+  --raw-c2: #482a5c;
+  --raw-c3: #196db6;
+  --raw-c4: #b43061;
+  --raw-c5: #dfd9db;
+  --raw-c6: #eeeced;
+
+  /* ==========================================
+     MAPEO SEMÁNTICO: MODO CLARO
+     ========================================== */
+  /* Fondos anclados en C6 y C5 (Linen) */
+  --mineral-bg-base: var(--raw-c6);
+  --mineral-bg-panel: var(--raw-c5);
+
+  /* Textos anclados en C1 y C2 (Grape/Purple) */
+  --mineral-text-main: var(--raw-c1);
+  --mineral-text-sub: var(--raw-c2);
+
+  /* Interacciones (Mantienen buen contraste) */
+  --mineral-color-accent: var(--raw-c3);
+  --mineral-color-accent-hover: color-mix(
+    in srgb,
+    var(--raw-c3),
+    var(--raw-c1) 20%
+  );
+  --mineral-color-warm: var(--raw-c4);
+
+  /* Estructura */
+  --mineral-color-border: color-mix(in srgb, var(--raw-c2), transparent 75%);
+  --mineral-selection-bg: var(--raw-c3);
+  --mineral-selection-text: var(--raw-c6);
+
+  /* Gradientes (Invertidos para el modo claro) */
+  --mineral-gradient-base: linear-gradient(
+    135deg,
+    var(--raw-c6),
+    var(--raw-c5)
+  );
+  --mineral-gradient-accent: linear-gradient(
+    135deg,
+    var(--raw-c4),
+    var(--raw-c3)
+  );
+}

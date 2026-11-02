@@ -1,0 +1,55 @@
+[data-theme="tangarine-light"] {
+  /* ==========================================
+     CAPA 1: LOS 6 COLORES PUROS (Escala Tangarine)
+     ========================================== */
+  --raw-c1: #330000; /* Generado: Rojo oscuro profundo (Texto principal) */
+  --raw-c2: #ff0000; /* Tu color: Rojo puro */
+  --raw-c3: #ff9900; /* Tu color: Naranja vibrante (Acento) */
+  --raw-c4: #ffcc00; /* Tu color: Amarillo-naranja (Acento secundario) */
+  --raw-c5: #ffff66; /* Tu color: Amarillo brillante (Paneles/Selección) */
+  --raw-c6: #fffce6; /* Generado: Crema cálido (Fondo absoluto) */
+
+  /* ==========================================
+     CAPA 2: MAPEO SEMÁNTICO (MODO CLARO)
+     ========================================== */
+
+  /* FONDOS */
+  --mineral-bg-base: var(--raw-c6);
+  /* El amarillo brillante (C5) es muy fuerte para una tarjeta completa. 
+     Lo suavizamos mezclándolo al 20% con el fondo crema (C6). */
+  --mineral-bg-panel: color-mix(in srgb, var(--raw-c5) 20%, var(--raw-c6));
+
+  /* TEXTOS */
+  --mineral-text-main: var(--raw-c1);
+  /* Texto secundario: Aclaramos el C1 mezclándolo con un 35% del fondo crema */
+  --mineral-text-sub: color-mix(in srgb, var(--raw-c1), var(--raw-c6) 35%);
+
+  /* ACENTOS (ENLACES, VIÑETAS, BOTONES) */
+  /* Accesibilidad: El naranja (C3) sobre crema (C6) no se lee bien. 
+     Lo oscurecemos inyectándole un 25% del rojo oscuro (C1). */
+  --mineral-color-accent: color-mix(in srgb, var(--raw-c3), var(--raw-c1) 25%);
+  --mineral-color-accent-hover: var(
+    --raw-c3
+  ); /* En hover, mostramos tu naranja original */
+  --mineral-color-warm: var(--raw-c2); /* Usamos tu rojo para alertas */
+
+  /* ESTRUCTURA Y SELECCIÓN */
+  --mineral-color-border: color-mix(in srgb, var(--raw-c3), transparent 75%);
+  --mineral-selection-bg: var(
+    --raw-c4
+  ); /* Al seleccionar texto se ilumina en amarillo-naranja */
+  --mineral-selection-text: var(--raw-c1);
+
+  /* GRADIENTES */
+  /* Un fondo espectacular que va del crema al amarillo muy suave */
+  --mineral-gradient-base: linear-gradient(
+    135deg,
+    var(--raw-c6),
+    color-mix(in srgb, var(--raw-c5) 30%, var(--raw-c6))
+  );
+  --mineral-gradient-accent: linear-gradient(
+    135deg,
+    var(--raw-c3),
+    var(--raw-c4)
+  );
+}
