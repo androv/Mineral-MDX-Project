@@ -9,7 +9,7 @@ export const MineralComponents = {
     <div className="bg-m-inverted-bg border-l-4 border-m-accent rounded-2xl p-6 md:p-8 mb-10">
       <MineralHeading
         level={1}
-        className="!mt-0 !mb-0 !text-m-inverted-text"
+        className="mt-0! mb-0! text-m-inverted-text!"
         {...props}
       />
     </div>
@@ -18,7 +18,7 @@ export const MineralComponents = {
   // 2. H2 y H3 sin sombras
   h2: (props: any) => (
     <div className="bg-m-panel border border-m-border rounded-xl px-6 py-4 mb-6 mt-12">
-      <MineralHeading level={2} className="!m-0 !border-none" {...props} />
+      <MineralHeading level={2} className="m-0! border-none!" {...props} />
     </div>
   ),
   h3: (props: any) => <MineralHeading level={3} {...props} />,
@@ -52,7 +52,7 @@ export const MineralComponents = {
   hr: (props: any) => (
     <div className="my-14 flex items-center justify-center px-4">
       <div
-        className="w-full h-[3px] bg-m-accent rounded-full opacity-90"
+        className="w-full h-0.75 bg-m-accent rounded-full opacity-90"
         {...props}
       />
     </div>
