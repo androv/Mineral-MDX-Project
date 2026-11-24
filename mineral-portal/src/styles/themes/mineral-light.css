@@ -1,0 +1,39 @@
+[data-theme="mineral-light"] {
+  /* 6 colores propios del tema claro */
+  --raw-c1: #1e293b; /* Texto principal oscuro */
+  --raw-c2: #475569; /* Texto secundario */
+  --raw-c3: #0284c7; /* Acento frío principal */
+  --raw-c4: #d97706; /* Acento cálido / énfasis */
+  --raw-c5: #e2e8f0; /* Panel / superficie secundaria */
+  --raw-c6: #f8fafc; /* Fondo base claro */
+
+  /* Superficies */
+  --mineral-bg-base: var(--raw-c6);
+  --mineral-bg-panel: var(--raw-c5);
+
+  /* Tipografía */
+  --mineral-text-main: var(--raw-c1);
+  --mineral-text-sub: var(--raw-c2);
+
+  /* Acentos (ligeramente oscurecidos para buen contraste en fondo claro) */
+  --mineral-color-accent: color-mix(in srgb, var(--raw-c3), var(--raw-c1) 15%);
+  --mineral-color-accent-hover: var(--raw-c3);
+  --mineral-color-warm: color-mix(in srgb, var(--raw-c4), var(--raw-c1) 15%);
+
+  /* Bordes y selección */
+  --mineral-color-border: color-mix(in srgb, var(--raw-c2), transparent 72%);
+  --mineral-selection-bg: var(--raw-c3);
+  --mineral-selection-text: var(--raw-c6);
+
+  /* Gradientes */
+  --mineral-gradient-base: linear-gradient(
+    160deg,
+    var(--raw-c6) 0%,
+    var(--raw-c5) 100%
+  );
+  --mineral-gradient-accent: linear-gradient(
+    135deg,
+    var(--raw-c3),
+    var(--raw-c4)
+  );
+}

@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "name": "Andrés Rojas V.",
+    "href": "/"
+  },
+  "items": [
+    {
+      "label": "Ideas",
+      "href": "/ideas",
+      "children": [
+        { "label": "Alarma Geoespacial", "href": "/ideas/alarma-geoespacial" }
+      ]
+    },
+    {
+      "label": "Portafolio",
+      "href": "/portafolio",
+      "children": [
+        { "label": "AsphaltGarage", "href": "/portafolio/asphalt-garage" }
+      ]
+    },
+    {
+      "label": "Viajes",
+      "href": "/viajes",
+      "children": [
+        {
+          "label": "Hottarakashi Onsen",
+          "href": "/viajes/japon-hottarakashi-onsen"
+        }
+      ]
+    },
+    {
+      "label": "Mineral",
+      "href": "/mineral",
+      "badge": "MDX"
+    }
+  ]
+}

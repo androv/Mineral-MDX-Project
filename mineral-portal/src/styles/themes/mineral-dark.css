@@ -1,0 +1,43 @@
+[data-theme="mineral-dark"] {
+  /* 6 colores propios del tema oscuro (oscuro -> claro / acentos) */
+  --raw-c1: #14111d; /* Fondo base profundo */
+  --raw-c2: #241d35; /* Panel / superficie secundaria */
+  --raw-c3: #38bdf8; /* Acento frío principal */
+  --raw-c4: #f472b6; /* Acento cálido / énfasis */
+  --raw-c5: #b8b2c9; /* Texto secundario */
+  --raw-c6: #f5f3fa; /* Texto principal claro */
+
+  /* Superficies */
+  --mineral-bg-base: var(--raw-c1);
+  --mineral-bg-panel: var(--raw-c2);
+
+  /* Tipografía */
+  --mineral-text-main: var(--raw-c6);
+  --mineral-text-sub: var(--raw-c5);
+
+  /* Acentos */
+  --mineral-color-accent: var(--raw-c3);
+  --mineral-color-accent-hover: color-mix(
+    in srgb,
+    var(--raw-c3),
+    var(--raw-c6) 25%
+  );
+  --mineral-color-warm: var(--raw-c4);
+
+  /* Bordes y selección */
+  --mineral-color-border: color-mix(in srgb, var(--raw-c5), transparent 78%);
+  --mineral-selection-bg: var(--raw-c4);
+  --mineral-selection-text: var(--raw-c1);
+
+  /* Gradientes */
+  --mineral-gradient-base: linear-gradient(
+    160deg,
+    var(--raw-c1) 0%,
+    var(--raw-c2) 100%
+  );
+  --mineral-gradient-accent: linear-gradient(
+    135deg,
+    var(--raw-c3),
+    var(--raw-c4)
+  );
+}

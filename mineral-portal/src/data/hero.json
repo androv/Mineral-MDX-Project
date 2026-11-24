@@ -1,0 +1,11 @@
+{
+  "badge": "Bitácora · Kofu, Japón",
+  "title": "Sistemas, viajes y arquitectura desde el terreno",
+  "subtitle": "Observación de sistemas en el mundo real —de Kofu a Ávila y Costa Rica—, proyectos vivos como AsphaltGarage y el motor Mineral en acción.",
+  "imageSrc": "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1200&q=80",
+  "imageAlt": "Vista panorámica de paisaje japonés con montaña al fondo",
+  "actions": [
+    { "label": "Ver AsphaltGarage", "href": "/portafolio/asphalt-garage" },
+    { "label": "Leer Ideas", "href": "/ideas/alarma-geoespacial" }
+  ]
+}
