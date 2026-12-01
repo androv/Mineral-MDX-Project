@@ -6,13 +6,7 @@
   "items": [
     {
       "label": "Viajes",
-      "href": "/viajes",
-      "children": [
-        {
-          "label": "Hottarakashi Onsen",
-          "href": "/viajes/japon-hottarakashi-onsen"
-        }
-      ]
+      "href": "/viajes"
     },
     {
       "label": "Mineral",
