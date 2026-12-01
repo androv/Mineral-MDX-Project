@@ -1,10 +1,12 @@
 import MineralCodeBlock from "./atoms/MineralCodeBlock";
+import MineralGallery from "./atoms/MineralGallery";
 import MineralHeading from "./atoms/MineralHeading";
+import MineralImage from "./atoms/MineralImage";
 import MineralInlineCode from "./atoms/MineralInlineCode";
 import MineralLink from "./atoms/MineralLink";
+import MineralMap from "./atoms/MineralMap";
 
 export const MineralComponents = {
-  // 1. H1 Invertido y plano (sin sombras)
   h1: (props: any) => (
     <div className="bg-m-inverted-bg border-l-4 border-m-accent rounded-2xl p-6 md:p-8 mb-10">
       <MineralHeading
@@ -14,10 +16,9 @@ export const MineralComponents = {
       />
     </div>
   ),
-
   // 2. H2 y H3 sin sombras
   h2: (props: any) => (
-    <div className="bg-m-panel border border-m-border rounded-xl px-6 py-4 mb-6 mt-12">
+    <div className="clear-both bg-m-panel border border-m-border rounded-xl px-6 py-4 mb-6 mt-12">
       <MineralHeading level={2} className="m-0! border-none!" {...props} />
     </div>
   ),
@@ -32,6 +33,7 @@ export const MineralComponents = {
       {...props}
     />
   ),
+
   a: (props: any) => <MineralLink {...props} />,
 
   // 3. Listas y citas sin sombras
@@ -41,20 +43,19 @@ export const MineralComponents = {
       {...props}
     />
   ),
+
   ol: (props: any) => (
     <ol
       className="bg-m-panel border border-m-border rounded-xl p-6 list-decimal list-outside ml-2 md:ml-4 pl-8 text-m-sub mb-8 space-y-3 marker:text-m-accent"
       {...props}
     />
   ),
+
   li: (props: any) => <li className="pl-2" {...props} />,
 
-  hr: (props: any) => (
-    <div className="my-14 flex items-center justify-center px-4">
-      <div
-        className="w-full h-0.75 bg-m-accent rounded-full opacity-90"
-        {...props}
-      />
+  hr: () => (
+    <div className="clear-both my-14 flex items-center justify-center px-4">
+      <div className="w-full h-0.75 bg-m-accent rounded-full opacity-90" />
     </div>
   ),
 
@@ -66,5 +67,12 @@ export const MineralComponents = {
   ),
 
   pre: (props: any) => <MineralCodeBlock {...props} />,
+
   code: (props: any) => <MineralInlineCode {...props} />,
+
+  img: (props: any) => <MineralImage {...props} />,
+
+  MineralMap,
+
+  MineralGallery,
 };

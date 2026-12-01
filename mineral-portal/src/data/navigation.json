@@ -1,23 +1,9 @@
 {
   "brand": {
-    "name": "Andrés Rojas V.",
+    "name": "AndrovDEV.com",
     "href": "/"
   },
   "items": [
-    {
-      "label": "Ideas",
-      "href": "/ideas",
-      "children": [
-        { "label": "Alarma Geoespacial", "href": "/ideas/alarma-geoespacial" }
-      ]
-    },
-    {
-      "label": "Portafolio",
-      "href": "/portafolio",
-      "children": [
-        { "label": "AsphaltGarage", "href": "/portafolio/asphalt-garage" }
-      ]
-    },
     {
       "label": "Viajes",
       "href": "/viajes",
@@ -30,7 +16,7 @@
     },
     {
       "label": "Mineral",
-      "href": "/mineral",
+      "href": "https://github.com/androv/ideas",
       "badge": "MDX"
     }
   ]
