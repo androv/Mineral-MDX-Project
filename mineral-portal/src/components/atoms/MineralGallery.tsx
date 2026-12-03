@@ -45,6 +45,7 @@ export default function MineralGallery({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex, items.length]);
 
+  // Definir el Class dependiendo del numero de columnas deseado
   const gridColsClass = {
     2: "grid-cols-1 sm:grid-cols-2",
     3: "grid-cols-2 md:grid-cols-3",
@@ -94,7 +95,7 @@ export default function MineralGallery({
         ))}
       </div>
 
-      {/* Modal / Lightbox para ver en grande */}
+      {/* Modal / Lightbox para ver en pantalla completa */}
       {activeItem && (
         <div
           role="dialog"

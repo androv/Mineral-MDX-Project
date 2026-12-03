@@ -1,5 +1,8 @@
 import type { HTMLAttributes } from "react";
 
+// Manejamos dos variantes estructurales.
+// Default: se funde sutilmente usando bg-m-bg (útil si la tarjeta va dentro del panel principal)
+// Highlight: usa un borde con el color de acento
 interface MineralCardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: "default" | "highlight";
 }
@@ -10,10 +13,6 @@ export default function MineralCard({
   className = "",
   ...props
 }: MineralCardProps) {
-  // Manejamos dos variantes estructurales.
-  // Default: se funde sutilmente usando bg-m-bg (útil si la tarjeta va dentro del panel principal)
-  // Highlight: usa un borde con el color de acento
-
   const baseStyle = "rounded-xl p-5 md:p-6 transition-all duration-300";
 
   const variantStyles = {
