@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import MineralFooter from "./MineralFooter";
 import MineralNavbar from "./MineralNavbar";
 
 interface SiteLayoutProps {
@@ -24,6 +25,8 @@ export default function SiteLayout({
           {children}
         </main>
       </div>
+
+      <MineralFooter onNavigate={onNavigate} />
     </div>
   );
 }
