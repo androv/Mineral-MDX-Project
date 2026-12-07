@@ -5,6 +5,10 @@
   },
   "items": [
     {
+      "label": "Visiones",
+      "href": "/visiones"
+    },
+    {
       "label": "Viajes",
       "href": "/viajes"
     },

@@ -2,9 +2,9 @@ import { MDXProvider } from "@mdx-js/react";
 import { useEffect, useState, type ComponentType } from "react";
 import { useParams } from "react-router-dom";
 import type { MdxPostMeta } from "../../types/mineral";
+import MineralHero, { type HeroConfig } from "../atoms/MineralHero";
 import MineralLink from "../atoms/MineralLink";
 import { MineralComponents } from "../MineralComponents";
-import MineralHero, { type HeroConfig } from "./MineralHero";
 import SeoHead from "./SeoHead";
 import SiteLayout from "./SiteLayout";
 

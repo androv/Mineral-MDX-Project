@@ -1,8 +1,8 @@
 import { MDXProvider } from "@mdx-js/react";
 import { type ComponentType } from "react";
 import type { MdxPostMeta } from "../../types/mineral";
+import MineralHero, { type HeroConfig } from "../atoms/MineralHero";
 import MineralLink from "../atoms/MineralLink";
-import MineralHero, { type HeroConfig } from "./MineralHero";
 import SeoHead from "./SeoHead";
 import SiteLayout from "./SiteLayout";
 

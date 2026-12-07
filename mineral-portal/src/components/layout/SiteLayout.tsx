@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import MineralFooter from "./MineralFooter";
-import MineralNavbar from "./MineralNavbar";
+import MineralFooter from "../atoms/MineralFooter";
+import MineralNavbar from "../atoms/MineralNavbar";
 
 interface SiteLayoutProps {
   activePath?: string;
