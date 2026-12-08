@@ -285,7 +285,7 @@ export default function HomePage() {
                       className="bg-m-panel border border-m-border rounded-2xl overflow-hidden flex flex-col sm:flex-row transition-colors duration-300"
                     >
                       {imageSrc && (
-                        <div className="sm:w-40 md:w-44 shrink-0 aspect-[16/10] sm:aspect-auto bg-m-bg border-b sm:border-b-0 sm:border-r border-m-border overflow-hidden">
+                        <div className="sm:w-40 md:w-44 shrink-0 aspect-16/10 sm:aspect-auto bg-m-bg border-b sm:border-b-0 sm:border-r border-m-border overflow-hidden">
                           <img
                             src={imageSrc}
                             alt={imageAlt}
