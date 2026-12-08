@@ -30,7 +30,7 @@ export default function MineralLink({
         Por defecto es una línea sutil arriba que brilla al hacer hover.
         Cuando inyectes eventos (Navidad/Halloween), puedes cambiar este span por un ícono.
       */}
-      <span className="absolute top-0 left-0 w-full h-[2px] bg-m-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+      <span className="absolute top-0 left-0 w-full h-0.5 bg-m-accent opacity-0 group-hover:opacity-100 transition-opacity" />
 
       {children}
 

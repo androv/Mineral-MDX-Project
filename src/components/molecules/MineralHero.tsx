@@ -1,4 +1,4 @@
-import MineralLink from "./MineralLink";
+import MineralLink from "../atoms/MineralLink";
 import MineralMetaLine from "./MineralMetaline";
 
 export interface HeroAction {

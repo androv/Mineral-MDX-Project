@@ -4,23 +4,20 @@
      ========================================== */
   --raw-c1: #111111; /* Negro (Texto principal) */
   --raw-c2: #166534; /* Verde pino intenso (Bordes y estructura visible) */
-  --raw-c3: #dc2626; /* Rojo navideño vivo (Acento principal: botones, viñetas, citas, hr) */
-  --raw-c4: #15803d; /* Verde acebo (Gradientes y acento secundario) */
+  --raw-c3: #dc2626; /* Rojo navideño vivo (Acento principal) */
+  --raw-c4: #15803d; /* Verde acebo (Acento secundario y gradientes) */
   --raw-c5: #dcfce7; /* Verde nieve / menta navideño (Tinte de fondo) */
   --raw-c6: #ffffff; /* Blanco puro (Paneles / tarjetas) */
 
   /* ==========================================
      CAPA 2: MAPEO SEMÁNTICO (MODO CLARO FESTIVO)
      ========================================== */
-  /* Fondos: base con color festivo visible y tarjetas blanco nieve */
   --mineral-bg-base: var(--raw-c5);
   --mineral-bg-panel: var(--raw-c6);
 
-  /* Textos en negro con lectura nítida */
   --mineral-text-main: var(--raw-c1);
   --mineral-text-sub: color-mix(in srgb, var(--raw-c1), var(--raw-c2) 15%);
 
-  /* Acentos en rojo navideño vibrante */
   --mineral-color-accent: var(--raw-c3);
   --mineral-color-accent-hover: color-mix(
     in srgb,
@@ -29,12 +26,10 @@
   );
   --mineral-color-warm: var(--raw-c4);
 
-  /* Bordes verdes bien definidos (ya no casi transparentes) */
   --mineral-color-border: color-mix(in srgb, var(--raw-c2), transparent 45%);
   --mineral-selection-bg: var(--raw-c3);
   --mineral-selection-text: var(--raw-c6);
 
-  /* Gradiente de fondo: verde navideño suave -> blanco -> toque rojo suave */
   --mineral-gradient-base: linear-gradient(
     135deg,
     color-mix(in srgb, var(--raw-c4), var(--raw-c6) 75%) 0%,
@@ -46,4 +41,11 @@
     var(--raw-c3),
     var(--raw-c4)
   );
+
+  /* ==========================================
+     PATRÓN DE FONDO REPETIBLE
+     ========================================== */
+  --mineral-bg-pattern: url("/patterns/navidad.webp");
+  --mineral-pattern-size: 800px 800px;
+  --mineral-pattern-opacity: 0.15;
 }

@@ -1,8 +1,8 @@
 import { MDXProvider } from "@mdx-js/react";
 import { useParams } from "react-router-dom";
 import { getPostBySectionAndSlug } from "../../lib/content";
-import MineralHero from "../atoms/MineralHero";
 import { MineralComponents } from "../MineralComponents";
+import MineralHero from "../molecules/MineralHero";
 import SeoHead from "./SeoHead";
 import SiteLayout from "./SiteLayout";
 

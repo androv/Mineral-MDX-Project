@@ -1,8 +1,8 @@
 import { MDXProvider } from "@mdx-js/react";
 import { getSectionContent } from "../../lib/content";
-import MineralHero from "../atoms/MineralHero";
 import MineralLink from "../atoms/MineralLink";
-import MineralMetaLine from "../atoms/MineralMetaline";
+import MineralHero from "../molecules/MineralHero";
+import MineralMetaLine from "../molecules/MineralMetaline";
 import SeoHead from "./SeoHead";
 import SiteLayout from "./SiteLayout";
 

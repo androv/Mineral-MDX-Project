@@ -24,7 +24,7 @@ Este repositorio nace de una premisa sencilla: un portal profesional no necesita
 
 * **Arquitectura limpia y sin sobreingeniería:** Demostrar que con una convención clara de archivos, tipado estricto y componentes bien desacoplados se puede mantener un portal vivo con fricción mínima.
 
-* **Sistema de diseño modular ("bloques LEGO"):** Construir **Mineral** bajo una arquitectura atómica (`atoms`, `molecules`, `layout`) donde los componentes sean 100% ciegos a colores fijos y respondan dinámicamente a tokens semánticos y temas (incluyendo futuros temas estacionales).
+* **Sistema de diseño modular ("bloques LEGO"):** Construir **Mineral** bajo una arquitectura atómica (`atoms`, `molecules`, `layout`) donde los componentes sean 100% ciegos a colores fijos y respondan dinámicamente a tokens semánticos y temas (incluyendo temas estacionales).
 
 * **Transparencia técnica:** Mantener el repositorio público para que colegas, reclutadores y personas interesadas en arquitectura frontend puedan inspeccionar cómo está construido el sitio real, más allá de un currículum estático.
 
@@ -34,26 +34,20 @@ Este repositorio nace de una premisa sencilla: un portal profesional no necesita
 
 * **MDX como fuente única de verdad:** Cada archivo `.mdx` define su propio SEO (`meta`), portada (`hero`), tema visual y contenido. No existe una base de datos externa ni catálogos JSON gigantes que se desincronicen.
 
-* **Convención sobre configuración (`:section/:slug.mdx`):** Las secciones y entradas se descubren automáticamente desde `src/content/` mediante `import.meta.glob`. Publicar una nueva crónica o ensayo consiste en añadir un archivo `.mdx` en su carpeta correspondiente.
+* **Convención sobre configuración (`:section/:slug.mdx`):** Las secciones y entradas se descubren automáticamente desde `src/content/` a través de un cargador centralizado (`src/lib/content.ts` con `import.meta.glob`). Publicar una nueva crónica o ensayo consiste en añadir un archivo `.mdx` en su carpeta correspondiente.
 
-* **UI agnóstica al color:** Todos los componentes consumen variables semánticas (`bg-m-panel`, `border-m-border`, `text-m-main`, `text-m-sub`, `text-m-accent`), permitiendo cambiar la apariencia completa del sitio cambiando únicamente el tema activo.
+* **UI agnóstica al color y Mobile-First:** Todos los componentes definen estructura y espaciado *mobile-first*, consumiendo variables semánticas (`bg-m-panel`, `border-m-border`, `text-m-main`, `text-m-sub`, `text-m-accent`) definidas en archivos independientes de tema (`src/styles/themes/`).
 
-* **Interceptación semántica de Markdown:** El contenido se escribe en Markdown limpio mientras los átomos de Mineral (`MDXProvider`) se encargan de la tipografía, citas, bloques de código, imágenes y galerías.
+* **Interceptación semántica de Markdown:** El contenido se escribe en Markdown limpio mientras el diccionario central (`MineralComponents.tsx`) mapea cada etiqueta hacia átomos y moléculas reutilizables (párrafos, encabezados en bloque, listas, citas, bloques de código, imágenes y galerías).
 
 ---
 
 ## Stack tecnológico
 
-
-
 * **Core:** React + TypeScript + Vite
-
-* **Contenido:** MDX (`@mdx-js/react`)
-
-* **Estilos:** Tailwind CSS + Variables CSS semánticas
-
+* **Contenido:** MDX (`@mdx-js/rollup`, `@mdx-js/react`)
+* **Estilos:** Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`) + Variables CSS semánticas
 * **Enrutado:** React Router
-
 * **Despliegue:** Vercel
 
 ---
@@ -62,11 +56,25 @@ Este repositorio nace de una premisa sencilla: un portal profesional no necesita
 
 ```text
 src/
- ┣ content/          # Fuente de verdad en MDX (index, visiones/, viajes/)
  ┣ components/
- ┃ ┗ mineral/        # Motor UI modular (atoms, layout, componentes MDX)
- ┣ data/             # Configuración ligera de navegación
- ┗ types/            # Contratos TypeScript para metadatos y componentes
+ ┃ ┣ atoms/                    # Primitivas base HTML/MDX (Heading, Paragraph, Link, Image, CodeBlock, InlineCode, Blockquote, Divider)
+ ┃ ┣ molecules/                # Piezas compuestas y bloques enriquecidos (HeadingBox, List, Hero, Metaline, Card, Gallery, Map)
+ ┃ ┣ layout/                   # Estructura general, navegación, SEO y vistas (SiteLayout, MineralNavbar, MineralFooter, SeoHead, HomePage, PostPage, ViajesLandingPage, VisionesLandingPage)
+ ┃ ┗ MineralComponents.tsx     # Diccionario central de componentes MDX
+ ┣ content/                  # Fuente de verdad en MDX (index.mdx, visiones/, viajes/)
+ ┣ data/
+ ┃ ┗ navigation.json           # Configuración ligera de navegación y rutas estándar
+ ┣ lib/
+ ┃ ┗ content.ts                # Cargador centralizado de contenido MDX (import.meta.glob)
+ ┣ server/
+ ┃ ┗ mdxPageLoader.ts          # Utilidad de carga de páginas MDX orientada a servidor / SSR
+ ┣ styles/
+ ┃ ┗ themes/                   # Contrato de temas independientes (mineral-dark, mineral-light, navidad-light, etc.)
+ ┣ types/
+ ┃ ┗ mineral.ts                # Contratos TypeScript para metadatos y configuración de portada
+ ┣ App.tsx                     # Enrutamiento principal
+ ┣ index.css                   # Ensamblador de Tailwind v4, tipografía mobile-first y tokens @theme
+ ┗ main.tsx                    # Punto de entrada de la aplicación
 ```
 
 ---
@@ -90,20 +98,13 @@ npm run build
 
 Este repositorio es público con fines de transparencia técnica, aprendizaje y portafolio. Ten en cuenta la siguiente distinción:
 
-* **Código fuente (`src/components/`, configuración y utilidades):** Disponible públicamente para inspección y referencia técnica.
+* **Código fuente (`src/components/`, `src/lib/`, `src/styles/`, configuración y utilidades):** Disponible públicamente para inspección y referencia técnica.
 
 * **Contenido original (`src/content/` y activos en `public/`):** Todos los textos, ensayos de *Visiones*, crónicas de *Viajes* y fotografías son propiedad de **Andrés Rojas Villalobos** — todos los derechos reservados. No está permitida su reproducción o redistribución sin autorización previa.
 
-
-
 ---
-
-
 
 ## Contacto
 
-
-
 * **Web:** [androvDEV.com](https://androvdev.com)
-
 * **LinkedIn:** [Andrés Rojas Villalobos](https://www.linkedin.com/in/andresrojasvillalobos/)

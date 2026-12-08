@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { ComponentType } from "react";
-import type { HeroConfig } from "../components/atoms/MineralHero";
+import type { HeroConfig } from "../components/molecules/MineralHero";
 import type { MdxPostMeta } from "../types/mineral";
 
 export interface LoadedMdxPage {
