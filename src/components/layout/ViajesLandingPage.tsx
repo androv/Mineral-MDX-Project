@@ -1,66 +1,12 @@
 import { MDXProvider } from "@mdx-js/react";
-import { type ComponentType } from "react";
-import type { MdxPostMeta } from "../../types/mineral";
-import MineralHero, { type HeroConfig } from "../atoms/MineralHero";
+import { getSectionContent } from "../../lib/content";
+import MineralHero from "../atoms/MineralHero";
 import MineralLink from "../atoms/MineralLink";
 import SeoHead from "./SeoHead";
 import SiteLayout from "./SiteLayout";
 
-interface MdxModule {
-  default: ComponentType<any>;
-  meta?: MdxPostMeta;
-  hero?: HeroConfig;
-}
-
-interface TravelPostItem {
-  slug: string;
-  path: string;
-  meta?: MdxPostMeta;
-  hero?: HeroConfig;
-}
-
-const rawModules = import.meta.glob("/src/content/viajes/*.mdx", {
-  eager: true,
-}) as Record<string, MdxModule>;
-
-function parseViajesFolder() {
-  let sectionDoc: MdxModule | null = null;
-  const posts: TravelPostItem[] = [];
-
-  for (const [filePath, mod] of Object.entries(rawModules)) {
-    const fileName =
-      filePath
-        .split("/")
-        .pop()
-        ?.replace(/\.mdx$/, "") ?? "";
-    if (!fileName) continue;
-
-    if (fileName === "index" || fileName === "_index") {
-      sectionDoc = mod;
-      continue;
-    }
-
-    const slug = mod.meta?.slug ?? fileName;
-    posts.push({
-      slug,
-      path: `/viajes/${slug}`,
-      meta: mod.meta,
-      hero: mod.hero,
-    });
-  }
-
-  // Ordenar por fecha descendente si existe `meta.date`
-  posts.sort((a, b) => {
-    const dateA = a.meta?.date ? Date.parse(a.meta.date) : 0;
-    const dateB = b.meta?.date ? Date.parse(b.meta.date) : 0;
-    return dateB - dateA;
-  });
-
-  return { sectionDoc, posts };
-}
-
 export default function ViajesLandingPage() {
-  const { sectionDoc, posts } = parseViajesFolder();
+  const { sectionDoc, posts } = getSectionContent("viajes");
   const IntroComponent = sectionDoc?.default;
 
   return (

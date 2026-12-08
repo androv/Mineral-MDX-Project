@@ -15,7 +15,8 @@
     {
       "label": "Mineral",
       "href": "https://github.com/androv/ideas",
-      "badge": "MDX"
+      "badge": "MDX",
+      "target": "_blank"
     }
   ]
 }

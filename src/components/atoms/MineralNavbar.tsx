@@ -10,6 +10,7 @@ export interface NavChildItem {
 export interface NavItem {
   label: string;
   href: string;
+  target?: "blank" | "self";
   badge?: string;
   children?: NavChildItem[];
 }
@@ -83,6 +84,7 @@ export default function MineralNavbar({
               >
                 <a
                   href={item.href}
+                  target={item.target ?? "self"}
                   onClick={(e) => handleLinkClick(e, item.href)}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
@@ -182,6 +184,7 @@ export default function MineralNavbar({
               <div key={item.href} className="space-y-1">
                 <a
                   href={item.href}
+                  target={item.target ?? "self"}
                   onClick={(e) => handleLinkClick(e, item.href)}
                   className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
