@@ -27,7 +27,13 @@ export default function PostPage() {
   return (
     <>
       <SeoHead meta={mod.meta} imageSrc={mod.hero?.imageSrc} />
-      <SiteLayout hero={mod.hero ? <MineralHero data={mod.hero} /> : undefined}>
+      <SiteLayout
+        hero={
+          mod.hero ? (
+            <MineralHero data={mod.hero} date={mod.meta?.date} />
+          ) : undefined
+        }
+      >
         <MDXProvider components={MineralComponents}>
           <PostContent />
         </MDXProvider>

@@ -1,4 +1,5 @@
 import MineralLink from "./MineralLink";
+import MineralMetaLine from "./MineralMetaline";
 
 export interface HeroAction {
   label: string;
@@ -16,18 +17,15 @@ export interface HeroConfig {
 
 interface MineralHeroProps {
   data: HeroConfig;
+  date?: string;
 }
 
-export default function MineralHero({ data }: MineralHeroProps) {
+export default function MineralHero({ data, date }: MineralHeroProps) {
   return (
     <section className="mb-10 rounded-2xl md:rounded-3xl bg-m-panel border border-m-border p-5 md:p-8 transition-colors duration-300">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div className="lg:col-span-6 space-y-4">
-          {data.badge && (
-            <span className="inline-block text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-m-accent/15 text-m-accent border border-m-accent/25">
-              {data.badge}
-            </span>
-          )}
+          <MineralMetaLine label={data.badge} date={date} />
 
           <h1 className="text-h1 font-extrabold tracking-tight text-m-main leading-[1.1]">
             {data.title}
